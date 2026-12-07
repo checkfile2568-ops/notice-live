@@ -30,6 +30,20 @@
       seen.add(k); return true;
     }).map(l => ({lat: Number(l.lat), lng: Number(l.lng), label: 'พิกัดในระบบเดิม', source: l.source || 'เดิม', quality: 'existing'}));
   }
+  // === จุดต่อยอด: การจับคู่ขั้นที่ 2 (น่าจะใช่) — ใช้เมื่อไม่พบพิกัดตรงทุกช่อง ต้องให้ผู้ใช้กดยืนยันเองเสมอ ===
+  function likely(a, locations) {
+    const h = house(a.house), m = moo(a.moo), t = area(a.tambon), d = area(a.amphoe);
+    if (!h || !m || ['-', '—', 'ไม่ระบุ'].includes(h) || (!t && !d)) return [];
+    const seen = new Set();
+    return locations.filter(l => {
+      if (!coord(l) || house(l.houseNum) !== h || moo(l.moo) !== m) return false;
+      const lt = area(l.tambon), ld = area(l.amphoe);
+      if (!((t && lt === t) || (d && ld === d))) return false;
+      const k = Number(l.lat).toFixed(6) + ',' + Number(l.lng).toFixed(6);
+      if (seen.has(k)) return false;
+      seen.add(k); return true;
+    }).slice(0, 5).map(l => ({lat: Number(l.lat), lng: Number(l.lng), label: 'น่าจะใช่: บ้าน ' + (l.houseNum || '') + ' ม.' + (l.moo || '') + ' ต.' + (l.tambon || '-') + ' อ.' + (l.amphoe || '-'), source: l.source || 'เดิม (ที่อยู่ไม่ตรงทุกช่อง)', quality: 'likely'}));
+  }
   function km(a, b) {
     const rad = Math.PI / 180, dlat = (b.lat - a.lat) * rad, dlng = (b.lng - a.lng) * rad;
     const h = Math.sin(dlat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dlng / 2) ** 2;
@@ -55,7 +69,7 @@
     return {order, distanceMeters: best * 1000 * 1.3, estimated: true};
   }
   const permutation = (order, n) => Array.isArray(order) && order.length === n && new Set(order).size === n && order.every(i => Number.isInteger(i) && i >= 0 && i < n);
-  const api = {digits, house, moo, area, complete, key, coord, group, matches, km, approximate, permutation};
+  const api = {digits, house, moo, area, complete, key, coord, group, matches, likely, km, approximate, permutation};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.NoticeRouteCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -10,3 +10,11 @@
 .route-number{display:inline-grid;place-items:center;background:#215d45;color:white;border-radius:50%;width:28px;height:28px;flex:none}.route-results{display:grid;gap:8px}.route-results article{display:flex;gap:9px;padding:10px;background:#edf5ef;border-radius:10px;align-items:flex-start}.route-results article>div{flex:1;min-width:0}.route-results small{display:block}.route-results a{color:#215d45;font-weight:700}.route-note{font-size:13px;color:#5d786a;margin:0}
 @media(max-width:760px){.route-controls{grid-template-columns:1fr 1fr}#routeWorkspace{padding:11px}.route-controls label:first-child{grid-column:1/-1}.route-frame{height:70dvh;min-height:400px}.route-results article{flex-wrap:wrap}}
 @media(max-width:400px){.route-controls{grid-template-columns:1fr}}
+
+/* 2026-12-06: เมนูเฉพาะ ADMIN, ขั้นสูง, ปุ่มแชร์/LINE, ลิงก์นำทางต่อเนื่อง */
+.route-menu.hide{display:none}
+.route-advanced{border:1px dashed #c9dccd;border-radius:12px;padding:8px 12px;background:#fff8}.route-advanced summary{cursor:pointer;font-weight:700;font-size:14px;min-height:32px;display:flex;align-items:center}.route-advanced .route-controls{margin-top:8px}.route-advanced button{min-height:44px}
+.route-share{display:flex;gap:8px;flex-wrap:wrap}.route-share button,.route-share a{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+.route-share a.route-line{background:#06c755;color:#fff!important;border:1px solid #05a948}
+.route-legs{display:grid;gap:6px}.route-legs a.route-leg{display:block;padding:12px 14px;border-radius:12px;background:linear-gradient(145deg,#448b68,#205a42);color:#fff!important;text-decoration:none;font-weight:700}
+@media(max-width:760px){.route-results article>div{flex:1 1 calc(100% - 40px)}.route-results article>a,.route-results article>button{min-height:44px;display:inline-flex;align-items:center}}

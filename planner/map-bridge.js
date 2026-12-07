@@ -47,7 +47,8 @@
     async resolve(payload) {
       if (!Array.isArray(payload.addresses) || payload.addresses.length > 250) throw new Error('เลือกได้ไม่เกิน 250 ที่อยู่ต่อครั้ง');
       const fresh = await rpc('getBootData', S.authUser, '', true); _applyBoot(fresh);
-      return payload.addresses.map(address => C.matches(address, S.locs));
+      // ไม่พบพิกัดตรงทุกช่อง → เสนอ "น่าจะใช่" ให้ผู้ใช้ยืนยันเอง (ไม่ยืนยันอัตโนมัติ)
+      return payload.addresses.map(address => {const exact = C.matches(address, S.locs); return exact.length ? exact : C.likely(address, S.locs);});
     },
     async search(payload) {
       const a = payload.address;
